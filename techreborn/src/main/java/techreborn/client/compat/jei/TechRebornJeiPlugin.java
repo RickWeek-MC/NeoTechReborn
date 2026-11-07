@@ -95,15 +95,23 @@ public class TechRebornJeiPlugin implements IModPlugin {
 		});
 
 		// Powered items show up empty and charged in the creative tab. They are the same item, so without
-		// this JEI warns about duplicates; "has charge or not" is the only difference that matters.
+		// this JEI warns about duplicates; "has charge or not" is the only difference that matters, but only
+		// for the ingredient list. When JEI looks up recipes (UidContext.Recipe) the charge must be ignored:
+		// recipes craft the empty tool, so a charged drill would never match its own recipe.
 		ISubtypeInterpreter<ItemStack> charge = new ISubtypeInterpreter<ItemStack>() {
 			@Override
 			public Object getSubtypeData(ItemStack stack, UidContext context) {
+				if (context == UidContext.Recipe) {
+					return null;
+				}
 				return ((RcEnergyItem) stack.getItem()).getStoredEnergy(stack) > 0 ? "charged" : "empty";
 			}
 
 			@Override
 			public String getLegacyStringSubtypeInfo(ItemStack stack, UidContext context) {
+				if (context == UidContext.Recipe) {
+					return "";
+				}
 				return ((RcEnergyItem) stack.getItem()).getStoredEnergy(stack) > 0 ? "charged" : "empty";
 			}
 		};

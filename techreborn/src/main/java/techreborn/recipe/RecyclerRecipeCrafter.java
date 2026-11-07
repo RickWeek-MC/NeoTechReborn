@@ -71,6 +71,16 @@ public class RecyclerRecipeCrafter extends RecipeCrafter {
 		return hasItem;
 	}
 
+	/**
+	 * The scrap recipe has no ingredients, so the base check ("do I have every ingredient?") is always true and
+	 * the machine looked active whenever it held some energy, even with an empty input slot. The recycler needs
+	 * an actual item in its input to work.
+	 */
+	@Override
+	public boolean canCraftAgain() {
+		return hasAllInputs() && super.canCraftAgain();
+	}
+
 	@Override
 	public void useAllInputs() {
 		if (currentRecipe == null) {

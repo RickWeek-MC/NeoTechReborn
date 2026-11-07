@@ -4,7 +4,7 @@ A native NeoForge 1.21.1 port of [Tech Reborn](https://github.com/TechReborn/Tec
 
 No Sinytra Connector, no Forgified Fabric API. Just NeoForge.
 
-> **Status: 0.1.0 beta.** It loads and the machines work, but it's a first release. Expect rough edges and please report what you find.
+> **Status: 0.1.1 beta.** It loads and the machines work, but it's a first release. Expect rough edges and please report what you find.
 
 ## Why
 
